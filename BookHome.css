@@ -1,0 +1,100 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: url('./51PxQCRCx0L.jpg') center/cover no-repeat fixed;
+      font-family: Arial, Helvetica, sans-serif;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4); 
+      z-index: -2;
+      backdrop-filter: blur(2px); 
+    }
+
+    .flex-card-wrapper {
+      width: 90%;
+      max-width: 1000px;
+      height: 70vh;
+      max-height: 600px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .flex-card-container {
+      width: 220px;
+      height: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .flex-card-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.4s ease;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 20%, transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 1.5rem;
+      transition: all 0.4s ease;
+      opacity: 0.9;
+    }
+
+    .overlay h3 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 6px black;
+    }
+
+    .overlay p {
+      font-size: 1.3rem;
+      opacity: 0.9;
+    }
+
+    /* Inactive cards when something is active */
+    .flex-card-container:not(.active) {
+      filter: blur(20px);
+      transform: scale(0.85);
+      opacity: 0.7;
+    } 
+
+    Active card
+    .flex-card-container.active {
+      transform: scale(1.1);
+      z-index: 10;
+      filter: none !important;
+    }
+
+    /* Optional flip effect on inactive (like your code had) */
+     .flex-card-container:not(.active) img {
+      transform: scaleX(-1); /* mirror flip - remove if unwanted */
+     }
+ 

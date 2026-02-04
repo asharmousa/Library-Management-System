@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home</title>
+  <link rel="stylesheet" href="./BookHome.css">
+    
+</head>
+<body>
+
+    <div class="flex-card-wrapper">
+    <div class="flex-card-container active poke-1">
+      <img src="./51BfYSYSfxL.jpg" alt="Pikachu">
+      <div class="overlay">
+        <h3>01</h3>
+        <p>Pikachu</p>
+      </div>
+    </div>
+
+    <div class="flex-card-container poke-2">
+      <img src="./51r4g+xu84L.jpg" alt="Pikachu"> 
+      <div class="overlay">
+        <h3>02</h3>
+        <p>Mew</p>
+      </div>
+    </div>
+
+    
+    <div class="flex-card-container">
+      <img src="./51PxQCRCx0L.jpg" alt="Pikachu"> 
+      <div class="overlay">
+        <h3>03</h3>
+        <p>Charizard</p>
+      </div>
+    </div>
+  </div>
+
+ 
+  <script>
+    const cards = document.querySelectorAll('.flex-card-container');
+    const ACTIVE_CLASS = 'active';
+
+    // Make first card active by default
+    if (cards.length > 0) {
+      cards[0].classList.add(ACTIVE_CLASS);
+    }
+
+    function removeActiveClass() {
+      cards.forEach(card => card.classList.remove(ACTIVE_CLASS));
+    }
+
+    function handleClick(e) {
+      e.stopPropagation();
+      removeActiveClass();
+      e.currentTarget.classList.add(ACTIVE_CLASS);
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', handleClick);
+    });
+
+    // Optional: click anywhere outside to reset to first card
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.flex-card-container')) {
+        removeActiveClass();
+        if (cards.length > 0) cards[0].classList.add(ACTIVE_CLASS);
+      }
+    });
+  </script>
+
+</body>
+</html>
